@@ -14,5 +14,10 @@ class AppStrings {
   static const String emailIsRequired = "Email is required";
   static const String nameIsRequired = "Name is required";
     static const String passwordIsRequired = "Password is required";
+    static const String hello = "Hello";
+    static const String yourOrders = "Your Orders";
+    static const String becomeSeller = "Become Seller";
+    static const String logout = "Logout";
+    static const String yourWishlist = "Your Wishlist";
 
 }

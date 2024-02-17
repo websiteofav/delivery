@@ -63,3 +63,24 @@ TextStyle semiBold500Style({
     color: fontColor ?? AppColors.secondaryColor,
   );
 }
+
+TextStyle semiBold600Style({
+  @required BuildContext? context,
+  double fontSize = 14.0,
+  Color? fontColor,
+  bool underLine = false,
+  bool lineThrough = false,
+}) {
+  return TextStyle(
+    decoration: (underLine
+        ? TextDecoration.underline
+        : lineThrough
+            ? TextDecoration.lineThrough
+            : null),
+    //  fontFamily: 'HKGrotesk',
+    fontWeight: FontWeight.w600,
+    fontStyle: FontStyle.normal,
+    fontSize: fontSize,
+    color: fontColor ?? AppColors.secondaryColor,
+  );
+}
