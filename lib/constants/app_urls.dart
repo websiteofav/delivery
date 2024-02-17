@@ -1,0 +1,7 @@
+class AppUrls {
+  static const String baseUrl = "http://192.168.1.3:3000";
+  static const String signup = "$baseUrl/api/signup";
+  static const String signIn = "$baseUrl/api/signin";
+  static const String checkToken = "$baseUrl/api/checkToken";
+  static const String getUserData = "$baseUrl/api/user";
+}

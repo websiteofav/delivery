@@ -1,0 +1,4 @@
+enum AuthRadio {
+  signIn,
+  signUp,
+}

@@ -1,0 +1,54 @@
+import 'package:deliver/constants/app_colors.dart';
+import 'package:deliver/features/auth/bloc/auth_bloc.dart';
+import 'package:deliver/features/auth/repository/auth_repository.dart';
+import 'package:deliver/features/auth/screens/auth_screen.dart';
+import 'package:deliver/features/home/screens/home_screen.dart';
+import 'package:deliver/router.dart';
+import 'package:deliver/utils/api_base_stream_helper.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+void main() {
+  runApp(MultiBlocProvider(providers: [
+    BlocProvider<AuthBloc>(create: (BuildContext context) => AuthBloc(AuthRepository(ApiStreamBaseHelper()))),
+  ], child: const MyApp()));
+}
+
+class MyApp extends StatefulWidget {
+  const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late AuthBloc authBloc;
+  @override
+  void initState() {
+    authBloc = context.read<AuthBloc>();
+    authBloc.add(AuthGetUserDataEvent(context));
+    super.initState();
+  }
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Deliver',
+      theme: ThemeData(
+        scaffoldBackgroundColor: AppColors.backgroundColor,
+        appBarTheme: const AppBarTheme(elevation: 0, iconTheme: IconThemeData(color: AppColors.black)),
+        colorScheme: const ColorScheme.light(primary: AppColors.secondaryColor),
+        useMaterial3: true,
+      ),
+      onGenerateRoute: ((settings) => generateRoute(settings)),
+      home: BlocBuilder<AuthBloc, AuthState>(
+        builder: (context, state) {
+          final authBloc = context.read<AuthBloc>();
+
+          return authBloc.userModel == null ? const AuthScreen() : const HomeScreen();
+        },
+      ),
+    );
+  }
+}

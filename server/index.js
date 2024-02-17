@@ -1,0 +1,24 @@
+const express = require('express');
+const mongoose = require('mongoose');
+
+
+const authRouter = require('./routes/auth')
+
+const PORT = 3000;
+const DB = "mongodb+srv://avinash:avinash@cluster0.n3fkygf.mongodb.net/?retryWrites=true&w=majority";
+
+const app = express();
+
+app.use(express.json());
+app.use(authRouter);
+
+app.listen(PORT,"0.0.0.0", () => {
+    console.log(`Connected at ${PORT}`)
+})
+
+mongoose.connect(DB).then(() => {
+    console.log("Connection to mongodb successful")
+}).catch(err => {
+    console.log(err)
+});
+

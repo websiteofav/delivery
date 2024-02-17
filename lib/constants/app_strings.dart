@@ -1,0 +1,18 @@
+class AppStrings {
+  static const String screenDoesNotExist = "Screen does not exist";
+  static const String welcome = "Welcome";
+  static const String createYourAccount = "Create your account";
+  static const String signIn = "Sign in";
+  static const String emailAddress = "Email Address";
+  static const String name = "Name";
+  static const String password = "Password";
+  static const String signUp = "SignUp";
+  static const String someThingWentWrong = "Something went wrong";
+  static const String signUpSuccessFull = "SignUp successful. Please login with same credentials";
+  
+  static const String password6Characters = "Password should be atleast 6 characters long";
+  static const String emailIsRequired = "Email is required";
+  static const String nameIsRequired = "Name is required";
+    static const String passwordIsRequired = "Password is required";
+
+}
