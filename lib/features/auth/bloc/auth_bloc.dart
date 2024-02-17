@@ -10,6 +10,7 @@ import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:deliver/utils/api_base_stream_response.dart';
 import 'package:deliver/utils/user_preferences.dart';
 import 'package:deliver/utils/utils.dart';
+import 'package:deliver/widgets/bottom_bar.dart';
 import 'package:flutter/material.dart';
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -75,7 +76,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
             UserPreferences.setUserToken(model.token);
 
-            Navigator.pushNamedAndRemoveUntil(context, HomeScreen.routeName, (route) => false);
+            Navigator.pushNamedAndRemoveUntil(context, BottomBar.routeName, (route) => false);
           }
 
           emit(AuthLoaded());

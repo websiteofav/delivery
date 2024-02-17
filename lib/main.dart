@@ -2,15 +2,23 @@ import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/repository/auth_repository.dart';
 import 'package:deliver/features/auth/screens/auth_screen.dart';
+import 'package:deliver/features/home/bloc/home_bloc.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:deliver/router.dart';
 import 'package:deliver/utils/api_base_stream_helper.dart';
+import 'package:deliver/widgets/bottom_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
   runApp(MultiBlocProvider(providers: [
-    BlocProvider<AuthBloc>(create: (BuildContext context) => AuthBloc(AuthRepository(ApiStreamBaseHelper()))),
+    BlocProvider<AuthBloc>(
+        create: (BuildContext context) => AuthBloc(
+              AuthRepository(
+                ApiStreamBaseHelper(),
+              ),
+            )),
+    BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc()),
   ], child: const MyApp()));
 }
 
@@ -46,7 +54,7 @@ class _MyAppState extends State<MyApp> {
         builder: (context, state) {
           final authBloc = context.read<AuthBloc>();
 
-          return authBloc.userModel == null ? const AuthScreen() : const HomeScreen();
+          return authBloc.userModel == null ? const AuthScreen() : const BottomBar();
         },
       ),
     );
