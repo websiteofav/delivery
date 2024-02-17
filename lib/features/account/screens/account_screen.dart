@@ -3,6 +3,7 @@ import 'package:deliver/constants/app_icons.dart';
 import 'package:deliver/features/account/widgets/account_buttons.dart';
 import 'package:deliver/features/account/widgets/app_bar_name_widget.dart';
 import 'package:deliver/features/account/widgets/app_bar_widget.dart';
+import 'package:deliver/features/account/widgets/orders_widget.dart';
 import 'package:flutter/material.dart';
 
 class AccountScreen extends StatelessWidget {
@@ -17,6 +18,7 @@ class AccountScreen extends StatelessWidget {
         SizedBox(height: 12),
         AccountButtons(),
         SizedBox(height: 20),
+        OrdersWidget(),
       ]),
     );
   }

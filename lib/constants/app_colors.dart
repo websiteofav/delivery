@@ -16,6 +16,8 @@ class AppColors {
   static const unselectedNavBarColor = Colors.black87;
   static const Color black = Color.fromARGB(255, 0, 0, 0);
   static const Color black38 = Color.fromRGBO(0, 0, 0, 0.38);
+    static const Color black12 = Color.fromRGBO(0, 0, 0, 0.122);
+
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
   static const Color red = Color.fromRGBO(244, 67, 54, 1);
   static const Color success = Color.fromARGB(255, 76, 175, 80);
