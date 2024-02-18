@@ -28,6 +28,7 @@ class CustomTextField extends StatelessWidget {
   final Function? onTap;
   final TextAlign? textAlign;
   final String? Function(String?)? validator;
+  final BorderSide? borderSide;
   const CustomTextField(
       {Key? key,
       this.textStyle,
@@ -54,7 +55,8 @@ class CustomTextField extends StatelessWidget {
       this.focusNode,
       this.onTap,
       this.textAlign,
-      this.validator})
+      this.validator,
+      this.borderSide})
       : super(key: key);
 
   @override
@@ -111,12 +113,9 @@ class CustomTextField extends StatelessWidget {
         suffixIcon: suffixIcon != null ? IconButton(onPressed: onSuffixClick, icon: suffixIcon) : null,
         hintText: hintText,
         counterText: '',
-        enabledBorder: const OutlineInputBorder(
-          borderSide: BorderSide(color: AppColors.black38),
+        enabledBorder: OutlineInputBorder(
+          borderSide: borderSide ?? const BorderSide(color: AppColors.black38),
         ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(8.0),
-          borderSide: const BorderSide(color: AppColors.black38),
-        ));
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0), borderSide: BorderSide.none));
   }
 }

@@ -8,6 +8,13 @@ class AppColors {
     ],
     stops: [0.5, 1.0],
   );
+  static const appBarGradient2 = LinearGradient(
+    colors: [
+      Color.fromARGB(255, 114, 226, 221),
+      Color.fromARGB(255, 162, 236, 233),
+    ],
+    stops: [0.5, 1.0],
+  );
 
   static const secondaryColor = Color.fromRGBO(255, 153, 0, 1);
   static const backgroundColor = Colors.white;
@@ -16,7 +23,7 @@ class AppColors {
   static const unselectedNavBarColor = Colors.black87;
   static const Color black = Color.fromARGB(255, 0, 0, 0);
   static const Color black38 = Color.fromRGBO(0, 0, 0, 0.38);
-    static const Color black12 = Color.fromRGBO(0, 0, 0, 0.122);
+  static const Color black12 = Color.fromRGBO(0, 0, 0, 0.122);
 
   static const Color white = Color.fromRGBO(255, 255, 255, 1);
   static const Color red = Color.fromRGBO(244, 67, 54, 1);

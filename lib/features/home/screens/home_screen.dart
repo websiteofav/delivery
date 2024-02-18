@@ -1,4 +1,7 @@
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
+import 'package:deliver/features/home/widgets/address_box.dart';
+import 'package:deliver/features/home/widgets/home_screen_app_bar.dart';
+import 'package:deliver/features/home/widgets/top_categories.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,8 +12,16 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
-    return Scaffold(
-      body: Text('${authBloc.userModel?.token ?? ''},${authBloc.userModel?.id ?? ''} '),
+    return const Scaffold(
+      appBar: PreferredSize(preferredSize: Size.fromHeight(70), child: HomeScreenAppBarWidget()),
+      body: Column(
+        children: [
+          AddressBox(),
+          SizedBox(height: 12),
+          TopCategories(),
+          SizedBox(height: 12),
+        ],
+      ),
     );
   }
 }

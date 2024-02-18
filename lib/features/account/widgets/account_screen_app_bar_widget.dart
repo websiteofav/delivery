@@ -2,8 +2,8 @@ import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_icons.dart';
 import 'package:flutter/material.dart';
 
-class AppBarWidget extends StatelessWidget {
-  const AppBarWidget({
+class AccountScreenAppBarWidget extends StatelessWidget {
+  const AccountScreenAppBarWidget({
     super.key,
   });
 

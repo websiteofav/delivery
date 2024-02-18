@@ -20,4 +20,6 @@ class AppStrings {
   static const String logout = "Logout";
   static const String yourWishlist = "Your Wishlist";
   static const String seeAll = "See All";
+  static const String search = "Search...";
+  static const String deliveryTo = "Delivery To";
 }
