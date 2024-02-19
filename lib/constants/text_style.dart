@@ -39,7 +39,7 @@ TextStyle semiBold400Style({
     fontWeight: FontWeight.w400,
     fontStyle: FontStyle.normal,
     fontSize: fontSize,
-    color: fontColor ?? AppColors.secondaryColor,
+    color: fontColor ?? AppColors.black,
   );
 }
 
@@ -60,7 +60,7 @@ TextStyle semiBold500Style({
     fontWeight: FontWeight.w500,
     fontStyle: FontStyle.normal,
     fontSize: fontSize,
-    color: fontColor ?? AppColors.secondaryColor,
+    color: fontColor ?? AppColors.black,
   );
 }
 
@@ -81,6 +81,6 @@ TextStyle semiBold600Style({
     fontWeight: FontWeight.w600,
     fontStyle: FontStyle.normal,
     fontSize: fontSize,
-    color: fontColor ?? AppColors.secondaryColor,
+    color: fontColor ?? AppColors.black,
   );
 }
