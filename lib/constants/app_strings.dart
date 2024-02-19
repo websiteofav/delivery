@@ -22,7 +22,10 @@ class AppStrings {
   static const String seeAll = "See All";
   static const String search = "Search...";
   static const String deliveryTo = "Delivery To";
-    static const String dealOfTheDay = "Deal of the Day";
-    static const String seeAllDeals = "See All Deals";
-
+  static const String dealOfTheDay = "Deal of the Day";
+  static const String seeAllDeals = "See All Deals";
+  static const String user = "user";
+  static const String admin = "admin";
+  static const String adminCapital = "Admin";
+  static const String addAProduct = "Add a Product";
 }

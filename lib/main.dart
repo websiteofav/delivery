@@ -1,4 +1,6 @@
 import 'package:deliver/constants/app_colors.dart';
+import 'package:deliver/constants/app_strings.dart';
+import 'package:deliver/features/admin/screen/admin_screen.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/repository/auth_repository.dart';
 import 'package:deliver/features/auth/screens/auth_screen.dart';
@@ -43,6 +45,7 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Deliver',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.backgroundColor,
         appBarTheme: const AppBarTheme(elevation: 0, iconTheme: IconThemeData(color: AppColors.black)),
@@ -53,8 +56,13 @@ class _MyAppState extends State<MyApp> {
       home: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, state) {
           final authBloc = context.read<AuthBloc>();
+          final userModel = authBloc.userModel;
 
-          return authBloc.userModel == null ? const AuthScreen() : const BottomBar();
+          return userModel == null
+              ? const AuthScreen()
+              : userModel.type == AppStrings.user
+                  ? const BottomBar()
+                  :  AdminScreen();
         },
       ),
     );

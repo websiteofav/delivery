@@ -1,5 +1,6 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_icons.dart';
+import 'package:deliver/constants/app_strings.dart';
 import 'package:flutter/material.dart';
 
 class AccountScreenAppBarWidget extends StatelessWidget {
@@ -26,9 +27,11 @@ class AccountScreenAppBarWidget extends StatelessWidget {
             //  color: AppColors.black,
           ),
         ),
-        const Row(
-          children: [Icon(Icons.notifications_outlined), SizedBox(width: 12), Icon(Icons.search)],
-        ),
+        // const Row(
+        //   children: [Icon(Icons.notifications_outlined), SizedBox(width: 12), Icon(Icons.search)],
+        // ),
+
+        const Text(AppStrings.admin)
       ]),
     );
   }
