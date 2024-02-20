@@ -1,5 +1,9 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/text_style.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 class Utils {
@@ -22,6 +26,26 @@ class Utils {
       r'^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$',
     );
 
-    return emailRegex.hasMatch(email?? '');
+    return emailRegex.hasMatch(email ?? '');
+  }
+
+  static Future<List<File>> pickImages() async {
+    List<File> images = [];
+    try {
+      FilePickerResult? result = await FilePicker.platform.pickFiles(
+        type: FileType.image,
+        allowMultiple: true,
+        
+      );
+      if (result != null && result.files.isNotEmpty) {
+        for (int i = 0; i < result.files.length; i++) {
+          images.add(File(result.files[i].path ?? ''));
+        }
+      }
+    } catch (e) {
+      log("pickImages ${e.toString()}");
+    }
+
+    return images;
   }
 }

@@ -1,4 +1,5 @@
 import 'package:deliver/constants/app_strings.dart';
+import 'package:deliver/features/admin/screen/add_product_screen.dart';
 import 'package:flutter/material.dart';
 
 class ProductScreen extends StatelessWidget {
@@ -10,7 +11,9 @@ class ProductScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         shape: CircleBorder(),
         child: Icon(Icons.add),
-        onPressed: () {},
+        onPressed: () {
+          Navigator.pushNamed(context, AddProductScreen.routeName);
+        },
         tooltip: AppStrings.addAProduct,
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,

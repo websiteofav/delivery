@@ -18,7 +18,7 @@ TextStyle boldStyle({
     fontWeight: FontWeight.w700,
     fontStyle: FontStyle.normal,
     fontSize: fontSize,
-    color: fontColor ?? AppColors.secondaryColor,
+    color: fontColor ?? AppColors.black,
   );
 }
 

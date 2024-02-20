@@ -27,11 +27,11 @@ class AccountScreenAppBarWidget extends StatelessWidget {
             //  color: AppColors.black,
           ),
         ),
-        // const Row(
-        //   children: [Icon(Icons.notifications_outlined), SizedBox(width: 12), Icon(Icons.search)],
-        // ),
+        const Row(
+          children: [Icon(Icons.notifications_outlined), SizedBox(width: 12), Icon(Icons.search)],
+        ),
 
-        const Text(AppStrings.admin)
+        //   const Text(AppStrings.admin)
       ]),
     );
   }

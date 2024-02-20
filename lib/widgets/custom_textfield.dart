@@ -81,24 +81,21 @@ class CustomTextField extends StatelessWidget {
       onChanged: onChanged as void Function(String)?,
       onFieldSubmitted: onFieldSubmitted as void Function(String)?,
       maxLength: maxLength,
+      maxLines: maxLength,
       autofocus: autoFocus,
-      decoration: buildInputDecoration(
-        hintText, onSuffixClick,
-        isError: isError,
-        prefixIcon: prefixIcon,
-        onPrefixClick: onPrefixClick,
-        suffixTypeTextButton: suffixTypeTextButton,
-        context: context,
-        suffixIcon: suffixIcon,
-
-        //   backgroundColor: backgroundColor
-      ),
+      decoration: buildInputDecoration(hintText, onSuffixClick,
+          isError: isError,
+          prefixIcon: prefixIcon,
+          onPrefixClick: onPrefixClick,
+          suffixTypeTextButton: suffixTypeTextButton,
+          context: context,
+          suffixIcon: suffixIcon,
+          backgroundColor: backgroundColor),
     );
   }
 
   InputDecoration buildInputDecoration(String? hintText, VoidCallback? onSuffixClick,
-      {
-      // Color backgroundColor,
+      {Color? backgroundColor,
       bool isError = false,
       bool suffixTypeTextButton = false,
       VoidCallback? onPrefixClick,
@@ -107,7 +104,7 @@ class CustomTextField extends StatelessWidget {
       BuildContext? context}) {
     return InputDecoration(
         filled: true,
-        fillColor: AppColors.greyBackgroundCOlor,
+        fillColor: backgroundColor ?? AppColors.greyBackgroundCOlor,
         // errorStyle: isError ? TextStyle(color: AppColors.error400) : TextStyle(),
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon != null ? IconButton(onPressed: onSuffixClick, icon: suffixIcon) : null,
@@ -116,6 +113,9 @@ class CustomTextField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderSide: borderSide ?? const BorderSide(color: AppColors.black38),
         ),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(8.0), borderSide: BorderSide.none));
+        focusedBorder: const OutlineInputBorder(
+          borderSide: BorderSide(color: AppColors.secondaryColor),
+        ),
+        border: OutlineInputBorder(borderSide: borderSide ?? BorderSide.none));
   }
 }

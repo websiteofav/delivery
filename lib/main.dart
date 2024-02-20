@@ -1,5 +1,6 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_strings.dart';
+import 'package:deliver/features/admin/bloc/admin_bloc.dart';
 import 'package:deliver/features/admin/screen/admin_screen.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/repository/auth_repository.dart';
@@ -21,6 +22,7 @@ void main() {
               ),
             )),
     BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc()),
+    BlocProvider<AdminBloc>(create: (BuildContext context) => AdminBloc()),
   ], child: const MyApp()));
 }
 
@@ -62,7 +64,7 @@ class _MyAppState extends State<MyApp> {
               ? const AuthScreen()
               : userModel.type == AppStrings.user
                   ? const BottomBar()
-                  :  AdminScreen();
+                  : AdminScreen();
         },
       ),
     );

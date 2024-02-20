@@ -28,4 +28,25 @@ class AppStrings {
   static const String admin = "admin";
   static const String adminCapital = "Admin";
   static const String addAProduct = "Add a Product";
+  static const String selectProductImages = "Select Product Images";
+  static const String productName = "Product Name";
+  static const String productDescription = "Product Description";
+  static const String productPrice = "Product Price";
+  static const String productQuantity = "Product Quantity";
+  static const String required = "Required";
+  static const String mobiles = "Mobiles";
+  static const String essentials = "Essentials";
+  static const String appliances = "Appliances";
+  static const String books = "Books";
+  static const String fashion = "Fashion";
+  static const List<String> productCategories = [
+    mobiles,
+    essentials,
+    appliances,
+    books,
+    fashion,
+  ];
+  static const String productType = "Product Type";
+  static const String sell = "Sell";
+  static const String buy  = "Buy";
 }
