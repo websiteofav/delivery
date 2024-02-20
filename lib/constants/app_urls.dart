@@ -4,6 +4,7 @@ class AppUrls {
   static const String signIn = "$baseUrl/api/signin";
   static const String checkToken = "$baseUrl/api/checkToken";
   static const String getUserData = "$baseUrl/api/user";
+  static const String getCategoryProducts = "$baseUrl/api/products";
 
   static const String addProduct = "$baseUrl/admin/add-product";
   static const String getAllProducts = "$baseUrl/admin/get-product";

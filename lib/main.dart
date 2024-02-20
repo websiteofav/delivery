@@ -7,6 +7,7 @@ import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/repository/auth_repository.dart';
 import 'package:deliver/features/auth/screens/auth_screen.dart';
 import 'package:deliver/features/home/bloc/home_bloc.dart';
+import 'package:deliver/features/home/repository/home_repository.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:deliver/router.dart';
 import 'package:deliver/utils/api_base_stream_helper.dart';
@@ -22,7 +23,7 @@ void main() {
                 ApiStreamBaseHelper(),
               ),
             )),
-    BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc()),
+    BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc(HomeRepository(ApiStreamBaseHelper()))),
     BlocProvider<AdminBloc>(create: (BuildContext context) => AdminBloc(AdminRepository(ApiStreamBaseHelper()))),
   ], child: const MyApp()));
 }

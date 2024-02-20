@@ -1,5 +1,6 @@
 import 'package:deliver/features/admin/screen/add_product_screen.dart';
 import 'package:deliver/features/auth/screens/auth_screen.dart';
+import 'package:deliver/features/home/screens/category_details_screen.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:deliver/widgets/bottom_bar.dart';
 import 'package:deliver/widgets/route_error.dart';
@@ -16,6 +17,14 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
       return MaterialPageRoute(settings: routeSettings, builder: (_) => const BottomBar());
     case AddProductScreen.routeName:
       return MaterialPageRoute(settings: routeSettings, builder: (_) => const AddProductScreen());
+    case CategoryDetailsScreens.routeName:
+      final Map<String, dynamic> arguments = routeSettings.arguments as Map<String, dynamic>;
+
+      return MaterialPageRoute(
+          settings: routeSettings,
+          builder: (_) => CategoryDetailsScreens(
+                category: arguments.containsKey('category') ? arguments['category'] : '',
+              ));
 
     default:
       return MaterialPageRoute(settings: routeSettings, builder: (_) => const RouteError());
