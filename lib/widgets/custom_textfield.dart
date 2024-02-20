@@ -80,7 +80,6 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       onChanged: onChanged as void Function(String)?,
       onFieldSubmitted: onFieldSubmitted as void Function(String)?,
-      maxLength: maxLength,
       maxLines: maxLength,
       autofocus: autoFocus,
       decoration: buildInputDecoration(hintText, onSuffixClick,

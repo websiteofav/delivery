@@ -48,5 +48,8 @@ class AppStrings {
   ];
   static const String productType = "Product Type";
   static const String sell = "Sell";
-  static const String buy  = "Buy";
+  static const String buy = "Buy";
+
+  static const String productAddedSuccessfully = "Product Added Successfully";
+  static const String uploadAtleast = "Upload atleast one image of the product";
 }

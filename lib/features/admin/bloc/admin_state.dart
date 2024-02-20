@@ -7,3 +7,6 @@ final class AdminInitial extends AdminState {}
 
  class AdminLoaded extends AdminState {}
 
+  class AdminError extends AdminState {}
+
+

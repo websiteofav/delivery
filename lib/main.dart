@@ -1,6 +1,7 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_strings.dart';
 import 'package:deliver/features/admin/bloc/admin_bloc.dart';
+import 'package:deliver/features/admin/repository/admin_repository.dart';
 import 'package:deliver/features/admin/screen/admin_screen.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/repository/auth_repository.dart';
@@ -22,7 +23,7 @@ void main() {
               ),
             )),
     BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc()),
-    BlocProvider<AdminBloc>(create: (BuildContext context) => AdminBloc()),
+    BlocProvider<AdminBloc>(create: (BuildContext context) => AdminBloc(AdminRepository(ApiStreamBaseHelper()))),
   ], child: const MyApp()));
 }
 
