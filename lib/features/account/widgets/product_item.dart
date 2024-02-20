@@ -15,7 +15,7 @@ class ProductItem extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         color: AppColors.white,
       ),
-      child: Image.network(image, fit: BoxFit.fitHeight),
+      child: Image.network(image, fit: BoxFit.fill),
     );
   }
 }

@@ -55,15 +55,17 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
         if (result.data != null) {
           if (context.mounted) {
             Utils.showSnackBar(context, AppStrings.productAddedSuccessfully, backgroundColor: AppColors.success);
-          }
-          productNameController.clear();
-          productDescriptionController.clear();
-          productPriceController.clear();
-          productQuantityController.clear();
+            productNameController.clear();
+            productDescriptionController.clear();
+            productPriceController.clear();
+            productQuantityController.clear();
 
-          addProductTypeDropdownValue = null;
-          addProductImages = [];
-          emit(AdminLoaded());
+            addProductTypeDropdownValue = null;
+            addProductImages = [];
+
+            GetAllProductEvent(context);
+            emit(AdminLoaded());
+          }
         } else {
           emit(AdminError());
         }
@@ -85,10 +87,32 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
         );
         if (result.data != null) {
           if (context.mounted) {
+            productModels = [];
             final decodedResponse = jsonDecode(result.data);
             for (int i = 0; i < decodedResponse.length; i++) {
               productModels.add(ProductModel.fromJson(jsonEncode(jsonDecode(result.data)[i])));
             }
+          }
+          emit(AdminLoaded());
+        } else {
+          emit(AdminError());
+        }
+      } catch (e) {
+        emit(AdminError());
+        if (context.mounted) {
+          Utils.showSnackBar(context, e.toString());
+        }
+        debugPrint("AuthSignUpEvent, $e");
+      }
+    });
+    on<DeleteProductEvent>((event, emit) async {
+      final context = event.context;
+
+      try {
+        ApiResponse result = await adminRepository.deleteProduct(context, event.model);
+        if (result.data != null) {
+          if (context.mounted) {
+            productModels.removeWhere((element) => element.id == event.model.id);
           }
           emit(AdminLoaded());
         } else {

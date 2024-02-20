@@ -41,7 +41,8 @@ class AdminRepository {
       final cloudinary = CloudinaryPublic(ApiConstant.cloudName, ApiConstant.uploadPreset);
       List<String> imageUrls = [];
       for (int i = 0; i < images.length; i++) {
-        final cloudinaryResponse = await cloudinary.uploadFile(CloudinaryFile.fromFile(images[i].path, folder: name));
+        final cloudinaryResponse =
+            await cloudinary.uploadFile(CloudinaryFile.fromFile(images[i].path, folder: name.trim()));
         imageUrls.add(cloudinaryResponse.secureUrl);
       }
 
@@ -109,7 +110,7 @@ class AdminRepository {
     return result;
   }
 
-  Future<ApiResponse> getUserData(BuildContext context) async {
+  Future<ApiResponse> deleteProduct(BuildContext context, ProductModel model) async {
     ApiResponse result = ApiResponse.loading('');
     try {
       final userToken = await UserPreferences.getUserToken();
@@ -119,23 +120,15 @@ class AdminRepository {
 
       var headers = {ApiConstant.contentType: ApiConstant.applicationJson, ApiConstant.authorization: userToken};
 
-      final response = await _apiStreamBaseHelper.streamRequest(ApiConstant.get, AppUrls.checkToken, headers);
-
-      final decodeResponse = json.decode(response.body);
-      http.Response userResponse;
-      if (decodeResponse) {
-        userResponse = await _apiStreamBaseHelper.streamRequest(ApiConstant.get, AppUrls.getUserData, headers);
-      } else {
-        result = ApiResponse.error("");
-        return result;
-      }
+      final response = await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.deleteProduct, headers,
+          body: jsonEncode({"id": model.id}));
 
       if (context.mounted) {
         APIResponseHandler.handleIncomingApiResponse(
-            response: userResponse,
+            response: response,
             context: context,
             onSuccess: () async {
-              result = ApiResponse.completed(userResponse.body);
+              result = ApiResponse.completed(response.body);
             });
       } else {
         result = ApiResponse.completed(AppStrings.someThingWentWrong);

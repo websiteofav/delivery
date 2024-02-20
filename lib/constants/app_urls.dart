@@ -7,4 +7,5 @@ class AppUrls {
 
   static const String addProduct = "$baseUrl/admin/add-product";
   static const String getAllProducts = "$baseUrl/admin/get-product";
+  static const String deleteProduct = "$baseUrl/admin/delete-product";
 }
