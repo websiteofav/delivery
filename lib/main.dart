@@ -9,6 +9,8 @@ import 'package:deliver/features/auth/screens/auth_screen.dart';
 import 'package:deliver/features/home/bloc/home_bloc.dart';
 import 'package:deliver/features/home/repository/home_repository.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
+import 'package:deliver/features/search/bloc/search_bloc.dart';
+import 'package:deliver/features/search/repository/search_repository.dart';
 import 'package:deliver/router.dart';
 import 'package:deliver/utils/api_base_stream_helper.dart';
 import 'package:deliver/widgets/bottom_bar.dart';
@@ -25,6 +27,7 @@ void main() {
             )),
     BlocProvider<HomeBloc>(create: (BuildContext context) => HomeBloc(HomeRepository(ApiStreamBaseHelper()))),
     BlocProvider<AdminBloc>(create: (BuildContext context) => AdminBloc(AdminRepository(ApiStreamBaseHelper()))),
+    BlocProvider<SearchBloc>(create: (BuildContext context) => SearchBloc(SearchRepository(ApiStreamBaseHelper()))),
   ], child: const MyApp()));
 }
 

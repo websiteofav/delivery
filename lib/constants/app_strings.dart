@@ -53,4 +53,6 @@ class AppStrings {
   static const String productAddedSuccessfully = "Product Added Successfully";
   static const String uploadAtleast = "Upload atleast one image of the product";
   static const String keepShoppingFor = "Keep Shopping for";
+  static const String eligibleFreeShipping = "Eligible for free shipping";
+  static const String inStock = "In stock";
 }

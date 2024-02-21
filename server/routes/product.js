@@ -12,7 +12,6 @@ try {
    const products = await Product.find({
     category
    })
-   console.log(category);
 
   
    res.json(products);
@@ -20,5 +19,21 @@ try {
     res.status(500).json({error: error.message})
 }
 })
+
+productRouter.get('/api/products/search/:id',auth,async (req, res)=> {
+    try {
+       const search = req.params.id;
+       const products = await Product.find({
+        name: {
+            $regex: search, $options: "i"
+        }
+       })
+    
+      
+       res.json(products);
+    } catch (error) {
+        res.status(500).json({error: error.message})
+    }
+    })
 
 module.exports = productRouter;
