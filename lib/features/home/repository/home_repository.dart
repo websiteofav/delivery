@@ -53,6 +53,37 @@ class HomeRepository {
     }
     return result;
   }
+
+  Future<ApiResponse> getDealOfTheDay({
+    required BuildContext context,
+  }) async {
+    ApiResponse result = ApiResponse.loading('');
+    try {
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
+      final response = await _apiStreamBaseHelper.streamRequest(ApiConstant.get, AppUrls.dealOfTheDay, headers);
+
+      if (context.mounted) {
+        APIResponseHandler.handleIncomingApiResponse(
+            response: response,
+            context: context,
+            onSuccess: () {
+              result = ApiResponse.completed(response.body);
+            });
+      } else {
+        result = ApiResponse.completed(AppStrings.someThingWentWrong);
+      }
+    } catch (e) {
+      result = ApiResponse.error(AppStrings.someThingWentWrong);
+
+      debugPrint("LoginRepoRz - login --> catch error: $e");
+      rethrow;
+    }
+    return result;
+  }
 }
 
 // "{"error":"Converting circular structure to JSON\n    --> starting at object with constructor 'MongoClient'\n    |     property '…"

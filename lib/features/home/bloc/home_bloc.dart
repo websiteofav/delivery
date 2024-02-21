@@ -16,6 +16,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeRepository homeRepository;
   int currentBottomBarPage = 0;
   List<ProductModel> categoryProducts = [];
+  ProductModel? dealOfTheDay;
   HomeBloc(this.homeRepository) : super(HomeInitial()) {
     on<HomeEvent>((event, emit) {});
     on<ChangeBottonBarIndexEvent>((event, emit) {
@@ -34,6 +35,27 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             for (int i = 0; i < decodedResponse.length; i++) {
               categoryProducts.add(ProductModel.fromJson(jsonEncode(jsonDecode(result.data)[i])));
             }
+          }
+          emit(HomeLoaded());
+        } else {
+          emit(HomeError());
+        }
+      } catch (e) {
+        emit(HomeError());
+        if (context.mounted) {
+          Utils.showSnackBar(context, e.toString());
+        }
+        debugPrint("AuthSignUpEvent, $e");
+      }
+    });
+    on<GetDealOfTheDayEvent>((event, emit) async {
+      final context = event.context;
+
+      try {
+        ApiResponse result = await homeRepository.getDealOfTheDay(context: context);
+        if (result.data != null) {
+          if (context.mounted) {
+            dealOfTheDay = ProductModel.fromJson(result.data);
           }
           emit(HomeLoaded());
         } else {

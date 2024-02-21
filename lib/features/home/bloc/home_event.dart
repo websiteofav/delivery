@@ -13,3 +13,8 @@ class FetchCategoryProductEvent extends HomeEvent {
   final String category;
   FetchCategoryProductEvent(this.context, this.category);
 }
+
+class GetDealOfTheDayEvent extends HomeEvent {
+  final BuildContext context;
+  GetDealOfTheDayEvent(this.context);
+}
