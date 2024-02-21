@@ -7,14 +7,25 @@ import 'package:deliver/widgets/starts.dart';
 import 'package:flutter/material.dart';
 
 class SearchedProduct extends StatelessWidget {
-  final ProductModel product;
-  const SearchedProduct({super.key, required this.product});
+  final ProductModel productModel;
+  const SearchedProduct({super.key, required this.productModel});
 
   @override
   Widget build(BuildContext context) {
+    double averageRating = 0.0;
+    if (productModel.ratings != null) {
+      double totalRatings = 0.0;
+      for (int i = 0; (i < productModel.ratings!.length); i++) {
+        final rating = productModel.ratings![i];
+        totalRatings += rating.rating;
+      }
+      if (totalRatings > 0) {
+        averageRating = totalRatings / productModel.ratings!.length;
+      }
+    }
     return InkWell(
       onTap: () {
-        Navigator.pushNamed(context, ProductDetailsScreen.routeName, arguments: {"productModel": product});
+        Navigator.pushNamed(context, ProductDetailsScreen.routeName, arguments: {"productModel": productModel});
       },
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -22,7 +33,7 @@ class SearchedProduct extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Image.network(
-              product.images[0],
+              productModel.images[0],
               fit: BoxFit.fitWidth,
               height: 180,
               width: 135,
@@ -36,21 +47,21 @@ class SearchedProduct extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    product.name,
+                    productModel.name,
                     style: semiBold400Style(context: context, fontSize: 16),
                     maxLines: 2,
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
+                Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: Stars(
-                      rating: 3,
+                      rating: averageRating,
                     )),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    '₹ ${product.price.toStringAsFixed(2)}',
+                    '₹ ${productModel.price.toStringAsFixed(2)}',
                     style: boldStyle(context: context, fontSize: 20),
                     maxLines: 2,
                   ),

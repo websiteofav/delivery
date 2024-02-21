@@ -4,10 +4,13 @@ import 'package:deliver/constants/app_icons.dart';
 import 'package:deliver/constants/app_strings.dart';
 import 'package:deliver/constants/text_style.dart';
 import 'package:deliver/features/admin/models/product_model.dart';
+import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/home/widgets/home_screen_app_bar.dart';
+import 'package:deliver/features/product_details/bloc/product_details_bloc.dart';
 import 'package:deliver/widgets/custom_button.dart';
 import 'package:deliver/widgets/starts.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
@@ -20,8 +23,30 @@ class ProductDetailsScreen extends StatefulWidget {
 }
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
+  double averageRating = 0.0;
+  double userRating = 0.0;
+  @override
+  void initState() {
+    if (widget.productModel.ratings != null) {
+      double totalRatings = 0.0;
+      for (int i = 0; (i < widget.productModel.ratings!.length); i++) {
+        final rating = widget.productModel.ratings![i];
+        totalRatings += rating.rating;
+        if (rating.userId == context.read<AuthBloc>().userModel!.id) {
+          userRating = rating.rating;
+        }
+      }
+      if (totalRatings > 0) {
+        averageRating = totalRatings / widget.productModel.ratings!.length;
+      }
+    }
+
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final productDetailsBloc = context.read<ProductDetailsBloc>();
     return Scaffold(
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(70),
@@ -41,7 +66,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     widget.productModel.id ?? '',
                     style: semiBold400Style(context: context, fontSize: 12),
                   ),
-                  Stars(rating: 3),
+                  Stars(rating: averageRating),
                 ],
               ),
               const SizedBox(height: 12),
@@ -108,7 +133,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 style: boldStyle(context: context, fontSize: 20, fontColor: AppColors.black),
               ),
               RatingBar.builder(
-                  initialRating: 0,
+                  initialRating: userRating,
                   minRating: 1,
                   direction: Axis.horizontal,
                   allowHalfRating: true,
@@ -118,7 +143,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                       color: AppColors.secondaryColor,
                     );
                   },
-                  onRatingUpdate: (rating) {})
+                  onRatingUpdate: (rating) {
+                    productDetailsBloc
+                        .add(RateAProduct(context: context, rating: rating, productModel: widget.productModel));
+                  })
             ],
           ),
         ),

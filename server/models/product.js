@@ -1,5 +1,6 @@
 
 const mongoose = require("mongoose");
+const ratingSchema = require("./rating");
 
 const productSchema = mongoose.Schema({
   name: {
@@ -30,6 +31,9 @@ const productSchema = mongoose.Schema({
     type: String,
     required: true,
   },
+  ratings: [
+    ratingSchema
+  ]
 
 });
 

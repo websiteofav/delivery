@@ -42,7 +42,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     itemCount: searchBloc.searchedProducts.length,
                     itemBuilder: (context, index) {
                       final product = searchBloc.searchedProducts[index];
-                      return SearchedProduct(product: product);
+                      return SearchedProduct(productModel: product);
                     },
                     separatorBuilder: (context, index) {
                       return const Padding(

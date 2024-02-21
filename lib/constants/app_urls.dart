@@ -6,6 +6,7 @@ class AppUrls {
   static const String getUserData = "$baseUrl/api/user";
   static const String getCategoryProducts = "$baseUrl/api/products";
   static const String searchProducts = "$baseUrl/api/products/search";
+  static const String rateAProduct = "$baseUrl/api/rate-product";
 
   static const String addProduct = "$baseUrl/admin/add-product";
   static const String getAllProducts = "$baseUrl/admin/get-product";
