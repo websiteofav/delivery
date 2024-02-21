@@ -13,12 +13,14 @@ class HomeScreenAppBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      automaticallyImplyLeading: false,
+      //  titleSpacing: 0,
       flexibleSpace: Container(
         decoration: const BoxDecoration(
           gradient: AppColors.appBarGradient,
         ),
       ),
-      title: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+      title: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
         Expanded(
           child: Material(
             elevation: 1,

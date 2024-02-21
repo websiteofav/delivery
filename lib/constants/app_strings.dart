@@ -48,11 +48,14 @@ class AppStrings {
   ];
   static const String productType = "Product Type";
   static const String sell = "Sell";
-  static const String buy = "Buy";
+  static const String buy = "Buy Now";
 
   static const String productAddedSuccessfully = "Product Added Successfully";
   static const String uploadAtleast = "Upload atleast one image of the product";
   static const String keepShoppingFor = "Keep Shopping for";
   static const String eligibleFreeShipping = "Eligible for free shipping";
   static const String inStock = "In stock";
+  static const String dealPrice = "Deal Price";
+  static const String addToCart = "Add to cart";
+  static const String rateTheProduct = "Rate the Product";
 }
