@@ -121,7 +121,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               CustomButton(
                 text: AppStrings.addToCart,
                 textStyle: semiBold500Style(context: context, fontColor: AppColors.black, fontSize: 12),
-                onPressed: () {},
+                onPressed: () {
+                  context
+                      .read<ProductDetailsBloc>()
+                      .add(AddToCart(context: context, productModel: widget.productModel));
+                },
                 height: 50,
                 borderRadius: BorderRadius.circular(4),
                 color: AppColors.yellow,

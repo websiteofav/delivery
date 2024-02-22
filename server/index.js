@@ -4,7 +4,8 @@ const adminRouter = require('./routes/admin');
 
 
 const authRouter = require('./routes/auth')
-const productRouter = require('./routes/product')
+const productRouter = require('./routes/product');
+const userRouter = require('./routes/user');
 
 const PORT = 3000;
 const DB = "mongodb+srv://avinash:avinash@cluster0.n3fkygf.mongodb.net/?retryWrites=true&w=majority";
@@ -15,6 +16,8 @@ app.use(express.json());
 app.use(authRouter);
 app.use(adminRouter);
 app.use(productRouter);
+app.use(userRouter);
+
 
 
 app.listen(PORT,"0.0.0.0", () => {

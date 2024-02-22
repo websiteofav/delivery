@@ -88,7 +88,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         if (context.mounted) {
           Utils.showSnackBar(context, e.toString());
         }
-        debugPrint("AuthSignUpEvent, $e");
+        debugPrint("AuthSignInEvent, $e");
       }
     });
 
@@ -115,6 +115,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         }
         debugPrint("AuthSignUpEvent, $e");
       }
+    });
+    on<SetUserModelEvent>((event, emit) {
+      userModel = event.userModel;
+      emit(AuthLoaded());
     });
   }
 }

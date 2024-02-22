@@ -25,3 +25,11 @@ class AuthGetUserDataEvent extends AuthEvent {
   AuthGetUserDataEvent(this.context);
 }
 
+
+class SetUserModelEvent extends AuthEvent {
+  final UserModel? userModel;
+
+  SetUserModelEvent(this.userModel);
+}
+
+

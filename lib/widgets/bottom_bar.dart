@@ -1,5 +1,6 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/features/account/screens/account_screen.dart';
+import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/home/bloc/home_bloc.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -66,31 +67,28 @@ class _BottomBarState extends State<BottomBar> {
                   ),
                   label: ''),
               BottomNavigationBarItem(
-                  icon: Container(
-                    width: bottomBarWidth,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        top: BorderSide(
-                            color: currentPage == 2 ? AppColors.selectedNavBarColor : AppColors.backgroundColor,
-                            width: bottomBarBorderWidth),
-                      ),
-                    ),
-                    child: const badges.Badge(
-                        badgeContent: Text("2"),
-                        badgeStyle: badges.BadgeStyle(
-                          //  shape: badges.BadgeShape.square,
-                          badgeColor: AppColors.white,
-                          // padding: EdgeInsets.all(5),
-                          // borderRadius: BorderRadius.circular(4),
-                          // borderSide: BorderSide(color: Colors.white, width: 2),
-                          // borderGradient: badges.BadgeGradient.linear(
-                          //     colors: [Colors.red, Colors.black]),
-                          // badgeGradient: badges.BadgeGradient.linear(
-                          //     colors: [Colors.blue, Colors.yellow],
-                          //     begin: Alignment.topCenter,
-                          //     end: Alignment.bottomCenter,
+                  icon: BlocBuilder<AuthBloc, AuthState>(
+                    builder: (context, state) {
+                      final authBloc = context.read<AuthBloc>();
+                      final cart = authBloc.userModel?.cart.length;
+                      return Container(
+                        width: bottomBarWidth,
+                        decoration: BoxDecoration(
+                          border: Border(
+                            top: BorderSide(
+                                color: currentPage == 2 ? AppColors.selectedNavBarColor : AppColors.backgroundColor,
+                                width: bottomBarBorderWidth),
+                          ),
                         ),
-                        child: Icon(Icons.shopping_cart_outlined)),
+                        child: badges.Badge(
+                            badgeContent: Text(cart.toString()),
+                            badgeStyle: const badges.BadgeStyle(
+                              //  shape: badges.BadgeShape.square,
+                              badgeColor: AppColors.white,
+                            ),
+                            child: Icon(Icons.shopping_cart_outlined)),
+                      );
+                    },
                   ),
                   label: '')
             ],

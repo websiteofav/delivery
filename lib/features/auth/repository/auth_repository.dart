@@ -28,7 +28,7 @@ class AuthRepository {
         ApiConstant.contentType: ApiConstant.applicationJson,
       };
       UserModel userModel =
-          UserModel(id: '', name: name, password: password, address: '', type: '', token: '', email: email);
+          UserModel(id: '', name: name, password: password, address: '', type: '', token: '', email: email, cart: []);
       final requestBody = userModel.toJson();
       final response =
           await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.signup, headers, body: requestBody);
@@ -63,7 +63,7 @@ class AuthRepository {
         ApiConstant.contentType: ApiConstant.applicationJson,
       };
       UserModel userModel =
-          UserModel(id: '', name: '', password: password, address: '', type: '', token: '', email: email);
+          UserModel(id: '', name: '', password: password, address: '', type: '', token: '', email: email, cart: []);
       final requestBody = userModel.toJson();
       final response =
           await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.signIn, headers, body: requestBody);

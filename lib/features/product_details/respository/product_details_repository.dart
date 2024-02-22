@@ -55,6 +55,39 @@ class ProductDetailsRepository {
     }
     return result;
   }
+
+  Future<ApiResponse> addToCart({required BuildContext context, required ProductModel productModel}) async {
+    ApiResponse result = ApiResponse.loading('');
+    try {
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
+      var body = jsonEncode({
+        'id': productModel.id,
+      });
+      final response =
+          await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.addToCart, headers, body: body);
+
+      if (context.mounted) {
+        APIResponseHandler.handleIncomingApiResponse(
+            response: response,
+            context: context,
+            onSuccess: () {
+              result = ApiResponse.completed(response.body);
+            });
+      } else {
+        result = ApiResponse.completed(AppStrings.someThingWentWrong);
+      }
+    } catch (e) {
+      result = ApiResponse.error(AppStrings.someThingWentWrong);
+
+      debugPrint("addToCart - addToCart --> catch error: $e");
+      rethrow;
+    }
+    return result;
+  }
 }
 
 // "{"error":"Converting circular structure to JSON\n    --> starting at object with constructor 'MongoClient'\n    |     property '…"

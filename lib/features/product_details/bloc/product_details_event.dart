@@ -8,9 +8,11 @@ class RateAProduct extends ProductDetailsEvent {
   final BuildContext context;
   final double rating;
   final ProductModel productModel;
-  RateAProduct({
-    required this.context,
-    required this.rating,
-    required this.productModel
-  });
+  RateAProduct({required this.context, required this.rating, required this.productModel});
+}
+
+class AddToCart extends ProductDetailsEvent {
+  final BuildContext context;
+  final ProductModel productModel;
+  AddToCart({required this.context, required this.productModel});
 }

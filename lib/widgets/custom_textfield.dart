@@ -109,7 +109,7 @@ class CustomTextField extends StatelessWidget {
         fillColor: backgroundColor ?? AppColors.greyBackgroundCOlor,
         // errorStyle: isError ? TextStyle(color: AppColors.error400) : TextStyle(),
         prefixIcon: prefixIcon,
-        contentPadding: EdgeInsets.zero,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 4),
         suffixIcon: suffixIcon != null ? IconButton(onPressed: onSuffixClick, icon: suffixIcon) : null,
         hintText: hintText,
         counterText: '',
