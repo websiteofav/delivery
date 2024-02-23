@@ -1,6 +1,7 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/features/account/screens/account_screen.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
+import 'package:deliver/features/cart/screens/cart_screen.dart';
 import 'package:deliver/features/home/bloc/home_bloc.dart';
 import 'package:deliver/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -105,5 +106,5 @@ class _BottomBarState extends State<BottomBar> {
     );
   }
 
-  List<Widget> pages = [const HomeScreen(), AccountScreen(), const Center(child: Text("Cart"))];
+  List<Widget> pages = [const HomeScreen(), AccountScreen(), const CartScreen()];
 }

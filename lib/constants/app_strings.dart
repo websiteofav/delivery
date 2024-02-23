@@ -58,4 +58,7 @@ class AppStrings {
   static const String dealPrice = "Deal Price";
   static const String addToCart = "Add to cart";
   static const String rateTheProduct = "Rate the Product";
+  static const String subtotal = "Subtotal";
+  static const String rupeeSymbol = "₹";
+  static const String proceedToCheckout = "Proceed to Checkout";
 }

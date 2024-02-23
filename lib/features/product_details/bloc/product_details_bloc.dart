@@ -59,6 +59,31 @@ class ProductDetailsBloc extends Bloc<ProductDetailsEvent, ProductDetailsState> 
         debugPrint("RateAProduct, $e");
       }
     });
+    on<RemoveFromCart>((event, emit) async {
+      final context = event.context;
+
+      try {
+        final result =
+            await productDetailsRepository.removeFromCart(context: context, productModel: event.productModel);
+        if (result.data != null) {
+          if (context.mounted) {
+            final authBloc = context.read<AuthBloc>();
+            final UserModel? userModel = authBloc.userModel?.copyWith(cart: jsonDecode(result.data)["cart"]);
+            context.read<AuthBloc>().add(SetUserModelEvent(userModel));
+            emit(ProductDetailsLoaded());
+          }
+        } else {
+          emit(ProductDetailsError());
+        }
+      } catch (e) {
+        emit(ProductDetailsError());
+
+        if (context.mounted) {
+          Utils.showSnackBar(context, e.toString());
+        }
+        debugPrint("RateAProduct, $e");
+      }
+    });
   }
 }
 

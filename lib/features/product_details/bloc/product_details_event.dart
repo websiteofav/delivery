@@ -16,3 +16,9 @@ class AddToCart extends ProductDetailsEvent {
   final ProductModel productModel;
   AddToCart({required this.context, required this.productModel});
 }
+
+class RemoveFromCart extends ProductDetailsEvent {
+  final BuildContext context;
+  final ProductModel productModel;
+  RemoveFromCart({required this.context, required this.productModel});
+}
