@@ -61,4 +61,12 @@ class AppStrings {
   static const String subtotal = "Subtotal";
   static const String rupeeSymbol = "₹";
   static const String proceedToCheckout = "Proceed to Checkout";
+
+  static const String addAddressLine1 = "Flat, House Number, Building";
+  static const String addAddressLine2 = "Area Street";
+  static const String addAddressLine3 = "Pincode";
+  static const String addressLine4 = "Town/City";
+  static const String or = "OR";
+  static const String pay = "Pay";
+  static const String orderPlaced = "Your order has been placed successfully";
 }

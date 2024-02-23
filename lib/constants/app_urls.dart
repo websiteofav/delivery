@@ -10,6 +10,8 @@ class AppUrls {
   static const String dealOfTheDay = "$baseUrl/api/deal-of-day";
   static const String addToCart = "$baseUrl/api/add-to-cart";
   static const String removeFromCart = "$baseUrl/api/remove-from-cart";
+  static const String saveUserAddress = "$baseUrl/api/save-user-address";
+  static const String order = "$baseUrl/api/order";
 
   static const String addProduct = "$baseUrl/admin/add-product";
   static const String getAllProducts = "$baseUrl/admin/get-product";

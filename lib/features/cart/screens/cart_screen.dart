@@ -1,6 +1,7 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_strings.dart';
 import 'package:deliver/constants/text_style.dart';
+import 'package:deliver/features/address/screens/address_screen.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/cart/widgets/cart_product.dart';
 import 'package:deliver/features/cart/widgets/cart_sub_total.dart';
@@ -31,18 +32,22 @@ class CartScreen extends StatelessWidget {
             builder: (context, state) {
               final authBloc = context.read<AuthBloc>();
               final cart = authBloc.userModel?.cart ?? [];
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                child: CustomButton(
-                  text: '${AppStrings.proceedToCheckout} (${cart.length} items)',
-                  textStyle: semiBold500Style(context: context, fontColor: AppColors.black, fontSize: 12),
-                  onPressed: () {},
-                  height: 50,
-                  borderRadius: BorderRadius.circular(8),
-                  color: AppColors.secondaryColor,
-                  borderColor: AppColors.secondaryColor,
-                ),
-              );
+              return cart.isEmpty
+                  ? const SizedBox()
+                  : Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      child: CustomButton(
+                        text: '${AppStrings.proceedToCheckout} (${cart.length} items)',
+                        textStyle: semiBold500Style(context: context, fontColor: AppColors.black, fontSize: 12),
+                        onPressed: () {
+                          Navigator.pushNamed(context, AddressScreen.routeName);
+                        },
+                        height: 50,
+                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.secondaryColor,
+                        borderColor: AppColors.secondaryColor,
+                      ),
+                    );
             },
           ),
           const SizedBox(height: 8),
