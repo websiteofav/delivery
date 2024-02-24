@@ -1,3 +1,4 @@
+import 'package:deliver/features/account/screens/order_detaisl_screen.dart';
 import 'package:deliver/features/address/screens/address_screen.dart';
 import 'package:deliver/features/admin/screen/add_product_screen.dart';
 import 'package:deliver/features/auth/screens/auth_screen.dart';
@@ -49,6 +50,14 @@ Route<dynamic> generateRoute(RouteSettings routeSettings) {
       // final Map<String, dynamic> arguments = routeSettings.arguments as Map<String, dynamic>?? {};
 
       return MaterialPageRoute(settings: routeSettings, builder: (_) => AddressScreen());
+    case OrderDetailsScreen.routeName:
+      final Map<String, dynamic> arguments = routeSettings.arguments as Map<String, dynamic>;
+
+      return MaterialPageRoute(
+          settings: routeSettings,
+          builder: (_) => OrderDetailsScreen(
+                orderModel: arguments.containsKey('orderModel') ? arguments['orderModel'] : null,
+              ));
 
     default:
       return MaterialPageRoute(settings: routeSettings, builder: (_) => const RouteError());

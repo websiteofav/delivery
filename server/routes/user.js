@@ -112,6 +112,19 @@ userRouter.delete('/api/remove-from-cart/:id',auth,async (req, res)=> {
  } catch (error) {
         res.status(500).json({error: error.message})
  }
-})    
+})
+
+userRouter.get('/api/orders/me',auth,async (req, res)=> {
+    try {
+       let products = [];
+     
+       const orders = await Order.find({userId: req.user});
+       
+       res.json(orders);
+ } catch (error) {
+        res.status(500).json({error: error.message})
+ }
+})
+
 
 module.exports = userRouter

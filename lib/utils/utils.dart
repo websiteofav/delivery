@@ -5,6 +5,7 @@ import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/text_style.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 class Utils {
   static void showSnackBar(BuildContext context, String text, {Color backgroundColor = AppColors.red}) {
@@ -35,7 +36,6 @@ class Utils {
       FilePickerResult? result = await FilePicker.platform.pickFiles(
         type: FileType.image,
         allowMultiple: true,
-        
       );
       if (result != null && result.files.isNotEmpty) {
         for (int i = 0; i < result.files.length; i++) {
@@ -50,9 +50,16 @@ class Utils {
   }
 
   static bool isNumeric(String? str) {
-  if (str == null) {
-    return false;
+    if (str == null) {
+      return false;
+    }
+    return double.tryParse(str) != null;
   }
-  return double.tryParse(str) != null;
-}
+
+  static String convertFromMilliSecondSinceEpoch(int date) {
+    String formattedDate = '';
+    final date2 = DateTime.fromMillisecondsSinceEpoch(date);
+    formattedDate = DateFormat().format(date2);
+    return formattedDate;
+  }
 }

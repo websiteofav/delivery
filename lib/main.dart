@@ -1,5 +1,7 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_strings.dart';
+import 'package:deliver/features/account/bloc/account_bloc.dart';
+import 'package:deliver/features/account/respository/account_repository.dart';
 import 'package:deliver/features/address/bloc/address_bloc.dart';
 import 'package:deliver/features/address/repository/address_repository.dart';
 import 'package:deliver/features/admin/bloc/admin_bloc.dart';
@@ -35,6 +37,7 @@ void main() {
     BlocProvider<ProductDetailsBloc>(
         create: (BuildContext context) => ProductDetailsBloc(ProductDetailsRepository(ApiStreamBaseHelper()))),
     BlocProvider<AddressBloc>(create: (BuildContext context) => AddressBloc(AddressRepository(ApiStreamBaseHelper()))),
+    BlocProvider<AccountBloc>(create: (BuildContext context) => AccountBloc(AccountRepository(ApiStreamBaseHelper()))),
   ], child: const MyApp()));
 }
 

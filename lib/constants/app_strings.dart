@@ -69,4 +69,17 @@ class AppStrings {
   static const String or = "OR";
   static const String pay = "Pay";
   static const String orderPlaced = "Your order has been placed successfully";
+  static const String viewOrderDetails = "View Order Details";
+  static const String orderDate = "Order Date";
+  static const String orderId = "Order Id";
+  static const String orderTotal = "Order Total";
+  static const String purchaseDetails = "Purchasing Details";
+  static const String tracking = "Tracking";
+  static const String pending = "Pending";
+  static const String orderYetToBeDelivered = "Your order is yet to be delivered";
+  static const String completed = "Completed";
+  static const String completedContext = "Your order has been delivered, please sign to confirm";
+  static const String received = "Received";
+  static const String receivedContext = "Your order has been delivered, and signed ";
+  static const String delivered= "Delivered";
 }
