@@ -4,7 +4,9 @@ import 'package:bloc/bloc.dart';
 import 'package:deliver/features/account/models/order.dart';
 import 'package:deliver/features/account/respository/account_repository.dart';
 import 'package:deliver/features/admin/models/product_model.dart';
+import 'package:deliver/features/auth/screens/auth_screen.dart';
 import 'package:deliver/utils/api_base_stream_response.dart';
+import 'package:deliver/utils/user_preferences.dart';
 import 'package:deliver/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
@@ -35,6 +37,22 @@ class AccountBloc extends Bloc<AccountEvent, AccountState> {
           emit(AccountLoaded());
         } else {
           emit(AccountError());
+        }
+      } catch (e) {
+        emit(AccountError());
+        if (context.mounted) {
+          Utils.showSnackBar(context, e.toString());
+        }
+        debugPrint("AuthSignUpEvent, $e");
+      }
+    });
+    on<LogoutEvent>((event, emit) async {
+      final context = event.context;
+
+      try {
+        await UserPreferences.setUserToken('');
+        if (context.mounted) {
+          Navigator.pushNamedAndRemoveUntil(context, AuthScreen.routeName, (route) => false);
         }
       } catch (e) {
         emit(AccountError());

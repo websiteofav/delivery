@@ -8,3 +8,8 @@ class GetOrders extends AccountEvent {
   final BuildContext context;
   GetOrders({required this.context});
 }
+
+class LogoutEvent extends AccountEvent {
+  final BuildContext context;
+  LogoutEvent({required this.context});
+}

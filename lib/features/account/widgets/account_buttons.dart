@@ -50,7 +50,9 @@ class AccountButtons extends StatelessWidget {
                 child: CustomButton(
                   text: AppStrings.logout,
                   textStyle: semiBold500Style(context: context, fontColor: AppColors.black, fontSize: 12),
-                  onPressed: () {},
+                  onPressed: () {
+                    
+                  },
                   height: 50,
                   borderRadius: BorderRadius.circular(32),
                   color: AppColors.greyBackgroundCOlor,
