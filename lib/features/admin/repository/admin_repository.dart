@@ -5,6 +5,7 @@ import 'package:cloudinary_public/cloudinary_public.dart';
 import 'package:deliver/constants/api_constants.dart';
 import 'package:deliver/constants/app_strings.dart';
 import 'package:deliver/constants/app_urls.dart';
+import 'package:deliver/features/account/models/order.dart';
 import 'package:deliver/features/admin/models/product_model.dart';
 import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/features/auth/models/user_model.dart';
@@ -113,15 +114,114 @@ class AdminRepository {
   Future<ApiResponse> deleteProduct(BuildContext context, ProductModel model) async {
     ApiResponse result = ApiResponse.loading('');
     try {
-      final userToken = await UserPreferences.getUserToken();
-      if (userToken == null) {
-        UserPreferences.setUserToken("");
-      }
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
 
-      var headers = {ApiConstant.contentType: ApiConstant.applicationJson, ApiConstant.authorization: userToken};
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
 
       final response = await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.deleteProduct, headers,
           body: jsonEncode({"id": model.id}));
+
+      if (context.mounted) {
+        APIResponseHandler.handleIncomingApiResponse(
+            response: response,
+            context: context,
+            onSuccess: () async {
+              result = ApiResponse.completed(response.body);
+            });
+      } else {
+        result = ApiResponse.completed(AppStrings.someThingWentWrong);
+      }
+    } catch (e) {
+      result = ApiResponse.error(AppStrings.someThingWentWrong);
+
+      debugPrint("LoginRepoRz - login --> catch error: $e");
+      rethrow;
+    }
+    return result;
+  }
+
+  Future<ApiResponse> getAllOrders(BuildContext context) async {
+    ApiResponse result = ApiResponse.loading('');
+    try {
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
+
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
+
+      final response = await _apiStreamBaseHelper.streamRequest(
+        ApiConstant.get,
+        AppUrls.getAllOrders,
+        headers,
+      );
+
+      if (context.mounted) {
+        APIResponseHandler.handleIncomingApiResponse(
+            response: response,
+            context: context,
+            onSuccess: () async {
+              result = ApiResponse.completed(response.body);
+            });
+      } else {
+        result = ApiResponse.completed(AppStrings.someThingWentWrong);
+      }
+    } catch (e) {
+      result = ApiResponse.error(AppStrings.someThingWentWrong);
+
+      debugPrint("LoginRepoRz - login --> catch error: $e");
+      rethrow;
+    }
+    return result;
+  }
+
+  Future<ApiResponse> changeOrderStatus(BuildContext context, OrderModel order) async {
+    ApiResponse result = ApiResponse.loading('');
+    try {
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
+
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
+      var body = jsonEncode({"id": order.id});
+
+      final response =
+          await _apiStreamBaseHelper.streamRequest(ApiConstant.post, AppUrls.changeStatus, headers, body: body);
+
+      if (context.mounted) {
+        APIResponseHandler.handleIncomingApiResponse(
+            response: response,
+            context: context,
+            onSuccess: () async {
+              result = ApiResponse.completed(response.body);
+            });
+      } else {
+        result = ApiResponse.completed(AppStrings.someThingWentWrong);
+      }
+    } catch (e) {
+      result = ApiResponse.error(AppStrings.someThingWentWrong);
+
+      debugPrint("LoginRepoRz - login --> catch error: $e");
+      rethrow;
+    }
+    return result;
+  }
+
+  Future<ApiResponse> getAnalytics(BuildContext context) async {
+    ApiResponse result = ApiResponse.loading('');
+    try {
+      final userToken = context.read<AuthBloc>().userModel?.token ?? '';
+
+      var headers = {
+        ApiConstant.contentType: ApiConstant.applicationJson,
+        ApiConstant.authorization: userToken,
+      };
+
+      final response = await _apiStreamBaseHelper.streamRequest(ApiConstant.get, AppUrls.getEarnings, headers);
 
       if (context.mounted) {
         APIResponseHandler.handleIncomingApiResponse(

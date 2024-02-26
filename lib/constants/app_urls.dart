@@ -1,5 +1,5 @@
 class AppUrls {
-  static const String baseUrl = "http://192.168.1.3:3000";
+  static const String baseUrl = "http://192.168.1.4:3000";
   static const String signup = "$baseUrl/api/signup";
   static const String signIn = "$baseUrl/api/signin";
   static const String checkToken = "$baseUrl/api/checkToken";
@@ -17,4 +17,7 @@ class AppUrls {
   static const String addProduct = "$baseUrl/admin/add-product";
   static const String getAllProducts = "$baseUrl/admin/get-product";
   static const String deleteProduct = "$baseUrl/admin/delete-product";
+  static const String getAllOrders = "$baseUrl/admin/get-orders";
+  static const String changeStatus = "$baseUrl/admin/change-order-status";
+  static const String getEarnings = "$baseUrl/admin/analytics";
 }

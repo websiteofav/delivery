@@ -1,5 +1,8 @@
 import 'package:deliver/features/account/screens/account_screen.dart';
 import 'package:deliver/features/account/widgets/account_screen_app_bar_widget.dart';
+import 'package:deliver/features/admin/bloc/admin_bloc.dart';
+import 'package:deliver/features/admin/screen/analytics_screen.dart';
+import 'package:deliver/features/admin/screen/order_screen.dart';
 import 'package:deliver/features/admin/screen/product_screen.dart';
 import 'package:deliver/features/admin/widgets/admin_app_bar_widget.dart';
 import 'package:deliver/features/admin/widgets/admin_bottom_bar_widget.dart';
@@ -16,7 +19,7 @@ class AdminScreen extends StatefulWidget {
 }
 
 class _AdminScreenState extends State<AdminScreen> {
-  List<Widget> pages = [const ProductScreen(), AccountScreen(), const Center(child: Text("Cart"))];
+  List<Widget> pages = const [ProductScreen(), AnalyticsScreen(), OrdersScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +28,11 @@ class _AdminScreenState extends State<AdminScreen> {
         preferredSize: Size.fromHeight(50),
         child: AdminScreenAppBarWidget(),
       ),
-      bottomNavigationBar: AdminBottomBar(),
-      body: BlocBuilder<HomeBloc, HomeState>(
+      bottomNavigationBar: const AdminBottomBar(),
+      body: BlocBuilder<AdminBloc, AdminState>(
         builder: (context, state) {
-          final homeBloc = context.read<HomeBloc>();
-          final currentPage = homeBloc.currentBottomBarPage;
+          final adminBloc = context.read<AdminBloc>();
+          final currentPage = adminBloc.currentBottomBarPage;
           return pages[currentPage];
         },
       ),

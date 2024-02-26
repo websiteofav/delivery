@@ -82,4 +82,5 @@ class AppStrings {
   static const String received = "Received";
   static const String receivedContext = "Your order has been delivered, and signed ";
   static const String delivered= "Delivered";
+  static const String done = "Done";
 }
