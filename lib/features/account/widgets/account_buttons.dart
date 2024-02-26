@@ -1,8 +1,11 @@
 import 'package:deliver/constants/app_colors.dart';
 import 'package:deliver/constants/app_strings.dart';
 import 'package:deliver/constants/text_style.dart';
+import 'package:deliver/features/account/bloc/account_bloc.dart';
+import 'package:deliver/features/auth/bloc/auth_bloc.dart';
 import 'package:deliver/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AccountButtons extends StatelessWidget {
   const AccountButtons({super.key});
@@ -51,7 +54,7 @@ class AccountButtons extends StatelessWidget {
                   text: AppStrings.logout,
                   textStyle: semiBold500Style(context: context, fontColor: AppColors.black, fontSize: 12),
                   onPressed: () {
-                    
+                    context.read<AccountBloc>().add(LogoutEvent(context: context));
                   },
                   height: 50,
                   borderRadius: BorderRadius.circular(32),
