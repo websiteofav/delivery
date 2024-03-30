@@ -81,6 +81,9 @@ class AppStrings {
   static const String completedContext = "Your order has been delivered, please sign to confirm";
   static const String received = "Received";
   static const String receivedContext = "Your order has been delivered, and signed ";
-  static const String delivered= "Delivered";
+  static const String delivered = "Delivered";
   static const String done = "Done";
+  static const String testCredentials = "Test credentials";
+  static const String testEmail = "test1@gmail.com";
+  static const String testPassword = "123456";
 }
