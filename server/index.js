@@ -7,7 +7,7 @@ const authRouter = require('./routes/auth')
 const productRouter = require('./routes/product');
 const userRouter = require('./routes/user');
 
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const DB = "mongodb+srv://avinash:avinash@cluster0.n3fkygf.mongodb.net/?retryWrites=true&w=majority";
 
 const app = express();
@@ -20,7 +20,7 @@ app.use(userRouter);
 
 
 
-app.listen(PORT,"0.0.0.0", () => {
+app.listen(PORT, () => {
     console.log(`Connected at ${PORT}`)
 })
 

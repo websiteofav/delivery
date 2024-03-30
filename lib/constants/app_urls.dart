@@ -1,5 +1,5 @@
 class AppUrls {
-  static const String baseUrl = "http://192.168.1.4:3000";
+  static const String baseUrl = "https://deliver-h4re.onrender.com";
   static const String signup = "$baseUrl/api/signup";
   static const String signIn = "$baseUrl/api/signin";
   static const String checkToken = "$baseUrl/api/checkToken";
