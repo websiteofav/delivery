@@ -65,6 +65,19 @@ class _AuthScreenState extends State<AuthScreen> {
                       ),
                     ),
                     if (authBloc.authRadio == AuthRadio.signIn) const LoginForm(),
+                    const SizedBox(height: 20),
+                    Text(
+                      AppStrings.testCredentials,
+                      style: semiBold500Style(context: context),
+                    ),
+                    Text(
+                      AppStrings.testEmail,
+                      style: semiBold500Style(context: context),
+                    ),
+                    Text(
+                      AppStrings.testPassword,
+                      style: semiBold500Style(context: context),
+                    ),
                   ],
                 ),
               );
